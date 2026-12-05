@@ -138,7 +138,14 @@ td.src{white-space:nowrap}
 }
 @media(max-width:360px){.tab{padding:6px 7px;font-size:13px}.tools{font-size:12px}}
 @media(max-width:600px){body{padding:0}.sheet{border-radius:0;box-shadow:none}header.top{padding-top:calc(env(safe-area-inset-top,0px) + 28px)}.cheer{display:none}table{font-size:13px}th,td{padding:7px 6px}.fc{height:340px}.tools span{display:none}.art{padding:16px 14px}.blk,.keybox{padding:10px 12px}}
-@media(prefers-reduced-motion:reduce){.fc{transition:none}}
+.wave{position:relative;height:64px;overflow:hidden;margin-top:-8px;pointer-events:none}
+.wave .ly{position:absolute;left:0;bottom:-1px;width:200%;animation:wave-flow linear infinite}
+.wave svg{display:block;width:100%;height:100%}
+.wave .l1{height:64px;animation-duration:13s;animation-direction:reverse}.wave .l1 path{fill:var(--gl)}
+.wave .l2{height:46px;animation-duration:9s}.wave .l2 path{fill:var(--g);opacity:.38}
+.wave .l3{height:28px;animation-duration:6s;animation-direction:reverse}.wave .l3 path{fill:var(--gf);opacity:.9}
+@keyframes wave-flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.fc{transition:none}.wave .ly{animation:none}}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
 .theme{position:absolute;right:0;top:36px;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--line);background:var(--beige);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
 .theme:hover{border-color:var(--g)}.theme:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -155,6 +162,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   <p class="desc">條文從全國法規資料庫抓取，更新時間為 <span id="lawdate">2026/12/05</span>；重點依官方題庫與 111–115 年 15 梯次歷屆試題的出題頻率挑選。</p>
   <div class="weeks" id="weeks"></div>
 </div></header>
+<div class="wave" aria-hidden="true"><div class="ly l1"><svg viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q250 0 500 40 T1000 40 T1500 40 T2000 40 V100 H0 Z"/></svg></div><div class="ly l2"><svg viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q250 0 500 40 T1000 40 T1500 40 T2000 40 V100 H0 Z"/></svg></div><div class="ly l3"><svg viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q250 0 500 40 T1000 40 T1500 40 T2000 40 V100 H0 Z"/></svg></div></div>
 
 <nav class="modes band"><div class="wrap tabs" role="tablist" id="tabs">
   <button class="tab" role="tab" data-m="guide">導讀</button>
