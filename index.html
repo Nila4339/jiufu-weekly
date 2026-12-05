@@ -138,6 +138,16 @@ td.src{white-space:nowrap}
 }
 @media(max-width:360px){.tab{padding:6px 7px;font-size:13px}.tools{font-size:12px}}
 @media(max-width:600px){body{padding:0}.sheet{border-radius:0;box-shadow:none}header.top{padding-top:calc(env(safe-area-inset-top,0px) + 28px)}.cheer{display:none}table{font-size:13px}th,td{padding:7px 6px}.fc{height:340px}.tools span{display:none}.art{padding:16px 14px}.blk,.keybox{padding:10px 12px}}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.chat{display:flex;flex-direction:column;gap:10px;max-width:560px;min-height:128px;font-size:clamp(17px,2.4vw,21px);font-weight:700;line-height:1.5}
+.chat .bub{max-width:88%;padding:10px 18px;border-radius:20px;will-change:transform,opacity}
+.chat .them{align-self:flex-start;background:var(--beige);color:var(--ink);border-bottom-left-radius:5px;transform-origin:0% 100%}
+.chat .me{align-self:flex-end;background:var(--gf);color:var(--on-g);border-bottom-right-radius:5px;transform-origin:100% 100%}
+.chat .dots{display:none;gap:6px;align-items:center;height:1.5em;padding:0 2px}
+.chat .dots i{width:8px;height:8px;border-radius:50%;background:var(--mute);animation:chat-dot 1s ease-in-out infinite}
+.chat .dots i:nth-child(2){animation-delay:.15s}.chat .dots i:nth-child(3){animation-delay:.3s}
+@keyframes chat-dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+@media(max-width:600px){.chat{padding-top:40px;min-height:200px}}
 .wave{position:relative;height:64px;overflow:hidden;margin-top:-8px;pointer-events:none}
 .wave .ly{position:absolute;left:0;bottom:-1px;width:200%;animation:wave-flow linear infinite}
 .wave svg{display:block;width:100%;height:100%}
@@ -157,7 +167,11 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 <header class="band top"><div class="wrap">
   <button class="theme" id="theme" type="button"></button>
   <span class="cheer" aria-hidden="true">今天也讀一點</span>
-  <h1><span class="a">就服乙級</span><br><span class="b">每週導讀</span></h1>
+  <h1 class="sr-only">就服乙級每週導讀</h1>
+  <div class="chat" id="chat" aria-hidden="true">
+    <div class="bub them"><span class="dots"><i></i><i></i><i></i></span><span class="msg">聽說考到就服乙級，公司會發獎勵金😻</span></div>
+    <div class="bub me">什麼!!!快告訴我怎麼0基礎開始準備</div>
+  </div>
   <p class="sub">116 年應考日：第一梯次 3/14（日）・第二梯次 7/4（日）・第三梯次 11/7（日）</p>
   <p class="desc">條文從全國法規資料庫抓取，更新時間為 <span id="lawdate">2026/12/05</span>；重點依官方題庫與 111–115 年 15 梯次歷屆試題的出題頻率挑選。</p>
   <div class="weeks" id="weeks"></div>
@@ -663,4 +677,19 @@ const fromHash=()=>{const h=location.hash.slice(1);if(['guide','numbers','cards'
 fromHash();window.addEventListener('hashchange',()=>{fromHash();render()});
 render();
 }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(()=>{const c=document.getElementById('chat');
+ if(!window.gsap||!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const them=c.querySelector('.them'),me=c.querySelector('.me'),dots=c.querySelector('.dots'),msg=c.querySelector('.msg');
+ const tl=gsap.timeline({repeat:-1,repeatDelay:.4});
+ tl.set(c,{opacity:1,y:0}).set([them,me],{scale:0,opacity:1}).set(dots,{display:'flex'}).set(msg,{display:'none'})
+   .to(them,{scale:1,duration:.45,ease:'back.out(1.8)'})
+   .set(dots,{display:'none'},'+=1.4').set(msg,{display:'inline'},'<')
+   .fromTo(them,{scale:.86},{scale:1,duration:.45,ease:'back.out(2.6)',immediateRender:false},'<')
+   .to(me,{scale:1,duration:.5,ease:'back.out(1.7)'},'+=.6')
+   .to(c,{y:-24,opacity:0,duration:.6,ease:'power2.in'},'+=2.8');
+})();
 </script>
