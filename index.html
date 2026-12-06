@@ -29,14 +29,47 @@ h1 .b{display:inline-block;margin-top:10px;color:var(--gd);font-size:clamp(40px,
 h1 .b::after{content:"";position:absolute;right:0;bottom:6%;width:4px;height:24px;background:var(--g)}
 .sub{margin:16px 0 2px;font-size:17px;font-weight:700;color:var(--g)}
 .desc{margin:0 0 22px;font-size:14px;color:var(--mute)}
-.weeks{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
-.wk{flex:0 0 auto;scroll-snap-align:start;display:flex;gap:10px;align-items:center;border:0;background:var(--beige);color:var(--ink);border-radius:12px;padding:8px 14px 8px 8px;font:inherit;font-size:13px;line-height:1.35;cursor:pointer;text-align:left;color-scheme:inherit}
-.wk .no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gl);color:var(--gd);font-weight:900;font-size:13px}
-.wk b{display:block;font-size:14px}
-.wk[aria-pressed=true]{background:var(--gf);color:var(--on-g)}
-.wk[aria-pressed=true] .no{background:var(--on-g);color:var(--gf)}
-.wk.off{opacity:.5}
-.wk .now{display:inline-block;margin-left:4px;background:var(--red);color:var(--bg);border-radius:999px;padding:0 7px;font-size:11px;font-weight:700;vertical-align:1px}
+.car{position:relative;margin:6px 0 0;--cw:min(340px,74vw);--step:calc(var(--cw)*.8)}
+.car-track{position:relative;height:290px;outline:none;touch-action:pan-y;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.wcard{position:absolute;top:6px;left:50%;width:var(--cw);height:270px;display:flex;flex-direction:column;gap:8px;padding:18px 20px;border:2px solid transparent;border-radius:18px;background:var(--beige);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transform:translateX(calc(-50% + var(--x,0px))) scale(var(--s,1));opacity:var(--o,1);z-index:var(--z,1);transition:transform .6s cubic-bezier(.65,0,.35,1),opacity .6s cubic-bezier(.65,0,.35,1),border-color .6s,box-shadow .6s;will-change:transform,opacity}
+.wcard[data-d="0"]{--x:0px;--s:1;--o:1;--z:5;border-color:var(--g);box-shadow:0 10px 24px light-dark(rgba(40,70,50,.16),rgba(0,0,0,.45))}
+.wcard[data-d="-1"]{--x:calc(var(--step)*-1);--s:.82;--o:.55;--z:4}
+.wcard[data-d="1"]{--x:var(--step);--s:.82;--o:.55;--z:4}
+.wcard[data-d="-2"]{--x:calc(var(--step)*-1.62);--s:.66;--o:.22;--z:3}
+.wcard[data-d="2"]{--x:calc(var(--step)*1.62);--s:.66;--o:.22;--z:3}
+.wcard[data-d="-3"]{--x:calc(var(--step)*-2.1);--s:.5;--o:0;--z:2;pointer-events:none}
+.wcard[data-d="3"]{--x:calc(var(--step)*2.1);--s:.5;--o:0;--z:2;pointer-events:none}
+.wcard[data-d="far"]{--s:.5;--o:0;--z:1;pointer-events:none;visibility:hidden}
+.wcard .hd{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.wcard .no{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gl);color:var(--gd);font-weight:900;font-size:14px}
+.wcard[data-d="0"] .no{background:var(--gf);color:var(--on-g)}
+.wcard .hd b{display:block;color:var(--ink);font-size:15px}
+.wcard .now{display:inline-block;margin-left:6px;background:var(--red);color:var(--bg);border-radius:999px;padding:0 8px;font-size:11px;font-weight:700;vertical-align:1px}
+.wcard h3{font-size:17px;font-weight:900;color:var(--gd);line-height:1.4}
+.wcard .sm{margin:0;font-size:14px;line-height:1.65;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.wcard .go{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:700;color:var(--on-g);background:var(--gf);border-radius:999px;padding:4px 14px;opacity:0;transition:opacity .6s}
+.wcard[data-d="0"] .go{opacity:1}
+.wcard:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.car-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.car-arr{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--gd);display:grid;place-items:center;cursor:pointer}
+.car-arr:hover{border-color:var(--g)}.car-arr:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.car-arr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cdots{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.cdots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--line);cursor:pointer;transition:width .6s cubic-bezier(.65,0,.35,1),background .6s}
+.cdots button[aria-current=true]{width:24px;background:var(--g)}
+.cdots button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.crumb{display:none;align-items:center;gap:12px;flex-wrap:wrap;min-height:40px;padding-right:130px}
+.back{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--beige);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+.back:hover{border-color:var(--g)}.back:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.back svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.crumb .where{font-weight:700;color:var(--g)}
+body.notes .chat,body.notes .sub,body.notes .desc,body.notes .car{display:none}
+body.notes .crumb{display:flex}
+body.notes header.top{padding-top:36px;padding-bottom:12px}
+body.home nav.modes,body.home main{display:none}
+body.home header.top{padding-bottom:30px}
+@media(max-width:600px){.car-track{height:306px}.wcard{height:290px;padding:16px 16px}.wcard h3{font-size:16px}.wcard .sm{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.wcard,.wcard .go,.cdots button{transition:none}}
 nav.modes{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-block:10px;align-items:center}
 .tab{border:0;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:15px;padding:7px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
@@ -89,7 +122,7 @@ td.r,th.r{text-align:right;white-space:nowrap}
 .btn:hover:not(:disabled){background:var(--gl)}
 .btn.pri{background:var(--gf);color:var(--on-g)}
 .btn:disabled{opacity:.4;cursor:default}
-.btn:focus-visible,.tab:focus-visible,.wk:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .prog{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
 .bar{height:8px;background:var(--gl);border-radius:4px;overflow:hidden;max-width:640px;margin:8px auto 0}
 .bar i{display:block;height:100%;background:var(--gf)}
@@ -170,7 +203,15 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   </div>
   <p class="sub">116 年應考日：第一梯次 3/14（日）・第二梯次 7/4（日）・第三梯次 11/7（日）</p>
   <p class="desc">條文從全國法規資料庫抓取，更新時間為 <span id="lawdate">2026/12/05</span>；重點依官方題庫與 111–115 年 15 梯次歷屆試題的出題頻率挑選。</p>
-  <div class="weeks" id="weeks"></div>
+  <div class="crumb"><button class="back" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>所有週次</button><span class="where" id="where"></span></div>
+  <section class="car" id="car" aria-roledescription="carousel" aria-label="15 週讀書進度">
+    <div class="car-track" id="track" tabindex="0" aria-live="polite"></div>
+    <div class="car-ctl">
+      <button class="car-arr" id="cprev" type="button" aria-label="上一週"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="cdots" id="cdots"></div>
+      <button class="car-arr" id="cnext" type="button" aria-label="下一週"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
 </div></header>
 <div class="wave" aria-hidden="true"><div class="ly l1"><svg viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q250 0 500 40 T1000 40 T1500 40 T2000 40 V100 H0 Z"/></svg></div><div class="ly l2"><svg viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q250 0 500 40 T1000 40 T1500 40 T2000 40 V100 H0 Z"/></svg></div><div class="ly l3"><svg viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q250 0 500 40 T1000 40 T1500 40 T2000 40 V100 H0 Z"/></svg></div></div>
 
@@ -567,18 +608,60 @@ const PLAN=[
  [14,'2027-03-01','3/1–3/7','全真模考',W14],
  [15,'2027-03-08','3/8–3/14','考前衝刺',W15]
 ];
+const SUM={
+ 1:'就業歧視事由與求職者隱私資料、中央與地方主管機關怎麼分工、公立就服機構的免費原則。施行細則題少，但命中率最高。',
+ 2:'全部法規出題最多的一段：罰鍰金額配對、外國人聘僱許可期間與在臺累計年限、私立就服機構的收費上限。',
+ 3:'外籍移工的生活照顧、轉換雇主流程、健康檢查時點、誰能聘看護工，加上外國專業人才專法與外國技術人力。',
+ 4:'職災找職保法，生病、生產、老年、死亡找勞保，失業找就保；三部法的月數、比例、年數最容易搞混。',
+ 5:'資遣與預告、工時休息與特休、性平法各種假與育嬰、勞退新制；重點是條號、天數和工資照給還是減半。',
+ 6:'僱用獎助、臨時工作與各種津貼的金額月數，中高齡法的年齡與補助，身權法定額進用比例，職訓法的訓練種類。記得完成報名。',
+ 7:'調解、仲裁、裁決怎麼分，大量解僱門檻與通知期限，個資當事人權利；後半讀職業分類典、行業分類與勞動力指標。',
+ 8:'理論題第一週：信度、效度、常模，標準分數，各種測驗在測什麼，勞動部量表與何倫 RIASEC 興趣碼。',
+ 9:'理論題分數最多的一週：職涯學派人物與階段順序，基本會談技巧、諮詢流程、諮商學派與轉介。',
+ 10:'春節輕量讀：職業安全衛生、工作倫理、環境保護、節能減碳，只看歷屆考過 2 次以上的題。',
+ 11:'招募甄選與面試、求職安全、專業倫理兩難與優先順序；術科開始練法規申論題，自己打字作答。',
+ 12:'術科計算題總整理：平均工資、資遣費、預告期間、加班費、特休、失業給付與傷病給付；學科進入第二輪。',
+ 13:'術科理論與情境題：就業市場統計、職務再設計、媒合會談、心理測驗與職涯理論；學科第二輪。',
+ 14:'全真模考：學科上技能檢定中心線上模擬平台，術科用 115 年整卷計時 2 小時打字作答，錯題記到 mistakes/。',
+ 15:'不讀新內容：只看錯題和考前數字總表，打開「遮住數字」自我測驗。'
+};
 const today=new Date();let nowWk=1;PLAN.forEach(p=>{if(today>=new Date(p[1]+'T00:00:00'))nowWk=p[0]});
-const SKEY='jf-weekly-v2';let st={wk:nowWk,mode:'guide',cards:{},quiz:{},draft:{},qf:'all',ci:0};
+const SKEY='jf-weekly-v2';let st={wk:nowWk,mode:'guide',view:'home',cards:{},quiz:{},draft:{},qf:'all',ci:0};
 try{Object.assign(st,JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){}
 if(!PLAN.some(p=>p[0]===st.wk))st.wk=nowWk;
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(st))}catch(e){}};
 const $=s=>document.querySelector(s);const view=$('#view');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
-function weeks(){
- $('#weeks').innerHTML=PLAN.map(p=>`<button class="wk${p[4]?'':' off'}" data-w="${p[0]}" aria-pressed="${p[0]===st.wk}"><span class="no">${String(p[0]).padStart(2,'0')}</span><span><b>第 ${p[0]} 週${p[0]===nowWk?'<span class="now">本週</span>':''}</b>${p[2]}</span></button>`).join('');
- const cur=$('.wk[aria-pressed=true]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
+let ci=PLAN.findIndex(p=>p[0]===nowWk);if(ci<0)ci=0;
+const N=PLAN.length,track=$('#track'),cdots=$('#cdots');
+track.innerHTML=PLAN.map((p,i)=>`<button class="wcard" type="button" data-i="${i}" aria-label="第 ${p[0]} 週，${p[2]}：${p[4]?p[4].title:p[3]}"><span class="hd"><span class="no">${String(p[0]).padStart(2,'0')}</span><span><b>第 ${p[0]} 週${p[0]===nowWk?'<span class="now">本週</span>':''}</b>${p[2]}</span></span><h3>${p[4]?p[4].title:p[3]}</h3><p class="sm">${SUM[p[0]]||''}</p><span class="go">進入這週筆記 →</span></button>`).join('');
+cdots.innerHTML=PLAN.map((p,i)=>`<button type="button" data-ci="${i}" aria-label="第 ${p[0]} 週"></button>`).join('');
+const wcards=[...track.children],dotBtns=[...cdots.children];
+function layout(){
+ wcards.forEach((c,i)=>{let d=((i-ci)%N+N)%N;if(d>N/2)d-=N;
+  c.dataset.d=Math.abs(d)<=3?d:'far';c.tabIndex=d===0?0:-1;c.setAttribute('aria-hidden',Math.abs(d)>2)});
+ dotBtns.forEach((b,i)=>b.setAttribute('aria-current',i===ci));
 }
+const go=i=>{ci=(i+N)%N;layout()};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let timer=null,hold=false;
+const stopAuto=()=>{clearInterval(timer);timer=null};
+const startAuto=()=>{stopAuto();if(reduce.matches||st.view!=='home')return;timer=setInterval(()=>{if(!hold&&!document.hidden)go(ci+1)},4500)};
+const car=$('#car');
+car.addEventListener('mouseenter',()=>hold=true);car.addEventListener('mouseleave',()=>hold=false);
+car.addEventListener('focusin',()=>hold=true);car.addEventListener('focusout',()=>hold=false);
+const openWeek=w=>{st.wk=w;st.ci=0;save();location.hash='w'+w};
+track.addEventListener('click',e=>{const c=e.target.closest('.wcard');if(!c)return;e.stopPropagation();if(swiped){swiped=false;return}
+ const i=+c.dataset.i;if(i===ci)openWeek(PLAN[i][0]);else{go(i);startAuto()}});
+cdots.addEventListener('click',e=>{const b=e.target.closest('[data-ci]');if(b){e.stopPropagation();go(+b.dataset.ci);startAuto()}});
+$('#cprev').addEventListener('click',e=>{e.stopPropagation();go(ci-1);startAuto()});
+$('#cnext').addEventListener('click',e=>{e.stopPropagation();go(ci+1);startAuto()});
+track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(ci+(e.key==='ArrowRight'?1:-1));startAuto();wcards[ci].focus({preventScroll:true})}});
+let sx=null,swiped=false;
+track.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=false});
+track.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swiped=true;go(ci+(dx<0?1:-1));startAuto()}});
+layout();
 function tabs(){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.m===st.mode))}
 const wk=()=>PLAN.find(p=>p[0]===st.wk);
 const ck=(i)=>st.wk+'-'+i;
@@ -632,14 +715,15 @@ function quiz(){
  `<div class="row"><button class="btn" id="qreset">本週重新作答</button></div>`;
 }
 function render(){
- weeks();tabs();const p=wk();const d=p[4];
+ document.body.classList.toggle('home',st.view==='home');document.body.classList.toggle('notes',st.view!=='home');
+ if(st.view==='home')return;
+ tabs();const p=wk();const d=p[4];$('#where').textContent=`第 ${p[0]} 週｜${p[2]}`;
  if(!d){view.innerHTML=`<p class="meta">第 ${p[0]} 週｜${p[2]}</p><h2 class="title">${p[3]}</h2><div class="empty"><p><b>這週的導讀還沒做。</b></p><p class="note">讀到這週時，在 Claude 裡輸入 /learn，導讀內容會加進這個網站。</p></div>`;return}
  view.innerHTML={guide,numbers,cards,quiz}[st.mode](d,p);
 }
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,mark,#fc');if(!t)return;
- if(t.dataset.w){st.wk=+t.dataset.w;st.ci=0}
- else if(t.dataset.m){st.mode=t.dataset.m;try{history.replaceState(null,'','#'+st.mode)}catch(x){}}
+ if(t.dataset.m){st.mode=t.dataset.m;try{history.replaceState(null,'','#w'+st.wk+(st.mode==='guide'?'':'/'+st.mode))}catch(x){}}
  else if(t.matches('mark.k')){t.classList.toggle('show');return}
  else if(t.id==='fc'){t.classList.toggle('flip');return}
  else if(t.dataset.c){const d=wk()[4],n=d.cards.length,a=t.dataset.c;
@@ -658,7 +742,7 @@ document.addEventListener('click',e=>{
  const y=window.scrollY;save();render();if(t.dataset.q||t.dataset.sub)window.scrollTo(0,y);
 });
 document.addEventListener('keydown',e=>{
- if(st.mode!=='cards'||!wk()[4]||e.target.matches('input'))return;
+ if(st.view==='home'||st.mode!=='cards'||!wk()[4]||e.target.matches('input'))return;
  if(e.key===' '){const f=$('#fc');if(f){e.preventDefault();f.classList.toggle('flip')}}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const b=document.querySelector(`[data-c=${e.key==='ArrowRight'?'next':'prev'}]`);if(b)b.click()}
 });
@@ -669,9 +753,17 @@ function themeBtn(){const d=isDark();$('#theme').innerHTML=d?SUN+'白天模式':
 $('#theme').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('jf-theme',t)}catch(e){}themeBtn()});
 mq.addEventListener('change',themeBtn);themeBtn();
 $('#cover').addEventListener('change',e=>{document.body.classList.toggle('cover',e.target.checked)});
-const fromHash=()=>{const h=location.hash.slice(1);if(['guide','numbers','cards','quiz'].includes(h))st.mode=h};
-fromHash();window.addEventListener('hashchange',()=>{fromHash();render()});
-render();
+const MODES=['guide','numbers','cards','quiz'];
+const fromHash=()=>{const h=location.hash.slice(1),m=h.match(/^w(\d+)(?:\/(\w+))?$/);
+ if(m&&PLAN.some(p=>p[0]===+m[1])){st.wk=+m[1];if(MODES.includes(m[2]))st.mode=m[2];else if(!m[2])st.mode='guide';st.view='notes'}
+ else if(MODES.includes(h)){st.mode=h;st.view='notes'}
+ else st.view='home'};
+const route=(top)=>{const was=st.view;fromHash();save();render();
+ if(st.view==='home'){if(top)go(PLAN.findIndex(p=>p[0]===st.wk));startAuto()}else stopAuto();
+ if(top&&was!==st.view)window.scrollTo(0,0)};
+$('#back').addEventListener('click',e=>{e.stopPropagation();history.pushState(null,'',location.pathname+location.search);route(true)});
+window.addEventListener('hashchange',()=>route(true));
+route(false);
 }
 </script>
 
