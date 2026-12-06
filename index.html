@@ -13,7 +13,7 @@
    COLOUR sage page, white sheet, deep green ink/accent, light-green highlight, beige cards, coral only for "本週" and wrong answers
    TYPE Noto Sans TC 900 display + Noto Sans TC text
    LAYOUT one rounded sheet up to 980px on a sage page; title, week strip, tabs, single column content; phone drops the page margin */
-:root{color-scheme:light dark;--page:light-dark(#b8cabd,#0f1411);--bg:light-dark(#ffffff,#171d19);--ink:light-dark(#2a3830,#cfd8d1);--mute:light-dark(#7a887e,#8a998e);--line:light-dark(#e3e8e2,#2d3731);--g:light-dark(#1f8a5b,#7dbf9a);--gd:light-dark(#15553a,#a3cfb5);--gf:light-dark(#1f8a5b,#2e6a4c);--on-g:light-dark(#ffffff,#dbe9df);--gl:light-dark(#e2efe5,#1d3125);--beige:light-dark(#f6f3ea,#1e241f);--bar:light-dark(#eef0ec,#212823);--hl:light-dark(#d3ead9,#26402f);--hlink:light-dark(#15553a,#c3e2cd);--red:light-dark(#d0614a,#e08a77);--card:var(--beige);--ok:var(--g);--okbg:var(--gl);--nobg:light-dark(#fbeae5,#3a231d)}
+:root{color-scheme:light dark;--page:light-dark(#b8cabd,#0f1411);--bg:light-dark(#ffffff,#171d19);--ink:light-dark(#2a3830,#cfd8d1);--mute:light-dark(#7a887e,#8a998e);--line:light-dark(#e3e8e2,#2d3731);--g:light-dark(#1f8a5b,#7dbf9a);--gd:light-dark(#15553a,#a3cfb5);--gf:light-dark(#1f8a5b,#2e6a4c);--on-g:light-dark(#ffffff,#dbe9df);--gl:light-dark(#e2efe5,#1d3125);--beige:light-dark(#f6f3ea,#1e241f);--bar:light-dark(#eef0ec,#212823);--hl:light-dark(#d3ead9,#26402f);--hlink:light-dark(#15553a,#c3e2cd);--red:light-dark(#d0614a,#e08a77);--card:var(--beige);--ok:var(--g);--okbg:var(--gl);--nobg:light-dark(#fbebe7,#3a2722);--nobg:light-dark(#fbeae5,#3a231d)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -140,11 +140,31 @@ td.r,th.r{text-align:right;white-space:nowrap}
 .opt.right{background:var(--okbg);border-color:var(--ok)}
 .opt.wrong{background:var(--nobg);border-color:var(--red)}
 .opt:disabled{cursor:default;color:var(--ink)}
+.opt.mine::after{content:"你的選擇";margin-left:8px;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--bg);color:var(--mute);vertical-align:1px}
 .exp{margin-top:10px;font-size:15px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line)}
 .exp b.ok{color:var(--ok)}.exp b.no{color:var(--red)}
 .score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .score .big{font-size:44px;font-weight:900;line-height:1;color:var(--g)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.qnav{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;padding:12px;background:var(--bar);border-radius:14px}
+.qnums{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+.qn{font:inherit;font-size:13px;font-weight:700;min-width:34px;height:34px;padding:0 4px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+.qn:hover{border-color:var(--g)}
+.qn.done{background:var(--gf);border-color:var(--gf);color:var(--on-g)}
+.qn.right{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.qn.wrong{background:var(--red);border-color:var(--red);color:var(--bg)}
+.qn[aria-current=true]{outline:2.5px solid var(--gd);outline-offset:2px}
+.qn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.qact{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.qact .btn{min-height:38px;padding:7px 14px;font-size:14px;white-space:nowrap}
+.qlegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:-6px 0 14px}
+.qlegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1.5px solid var(--line);background:var(--bg)}
+.qlegend .d{background:var(--gf);border-color:var(--gf)}.qlegend .r{background:var(--ok);border-color:var(--ok)}.qlegend .w{background:var(--red);border-color:var(--red)}
+.qz .qno{font-weight:900;color:var(--gd);background:none!important;padding:0!important;font-size:14px}
+.qz .row{justify-content:space-between;align-items:center}
+.qz .row .r2{display:flex;gap:8px;flex-wrap:wrap}
+.qstate{font-size:13.5px;color:var(--mute);margin-top:10px}
+@media(max-width:600px){.qnav{flex-direction:column}.qact{flex-direction:row;width:100%}.qact .btn{flex:1}}
 .chip{font:inherit;font-size:14px;font-weight:700;border:0;background:var(--beige);color:var(--ink);border-radius:999px;padding:6px 16px;cursor:pointer;min-height:36px}
 .chip[aria-pressed=true]{background:var(--gf);color:var(--on-g)}
 .note{font-size:14px;color:var(--mute)}
@@ -649,9 +669,10 @@ const SUM={
  15:'不讀新內容：只看錯題和考前數字總表，打開「遮住數字」自我測驗。'
 };
 const today=new Date();let nowWk=1;PLAN.forEach(p=>{if(today>=new Date(p[1]+'T00:00:00'))nowWk=p[0]});
-const SKEY='jf-weekly-v2';let st={wk:nowWk,mode:'guide',view:'home',cards:{},quiz:{},draft:{},qf:'all',ci:0};
+const SKEY='jf-weekly-v2';let st={wk:nowWk,mode:'guide',view:'home',qi:{},graded:{},cards:{},quiz:{},draft:{},qf:'all',ci:0};
 try{Object.assign(st,JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){}
 if(!PLAN.some(p=>p[0]===st.wk))st.wk=nowWk;
+st.qi=st.qi||{};st.graded=st.graded||{};
 const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(st))}catch(e){}};
 const $=s=>document.querySelector(s);const view=$('#view');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -731,22 +752,26 @@ function cards(d){
 const same=(a,b)=>a&&b&&a.length===b.length&&[...a].sort().every((x,i)=>x===[...b].sort()[i]);
 function quiz(){
  const all=qs();const key=q=>st.wk+'-'+q.id;
- const done=all.filter(q=>st.quiz[key(q)]);const right=done.filter(q=>same(st.quiz[key(q)],q.a));
- const wrong=done.filter(q=>!same(st.quiz[key(q)],q.a));
  if(!all.length)return `<h2>官方題自測</h2><div class="empty"><p><b>這週沒有學科題庫題。</b></p><p class="note">術科練習請在 Claude 裡用 /grade 指定梯次與題號，自己打字作答。</p></div>`;
- const f=st.qf;const list=all.filter(q=>f==='seen'?q.n>0:f==='wrong'?wrong.includes(q):f==='todo'?!st.quiz[key(q)]:true);
- const chip=(v,t)=>`<button class="chip" data-f="${v}" aria-pressed="${f===v}">${t}</button>`;
- return `<h2>官方題自測</h2><div class="score"><span class="big">${right.length} / ${done.length}</span><span class="note">答對／已作答｜本週共 ${all.length} 題，全部是官方學科題庫 195002A18 原題，答案依官方公布；解析取自本週筆記（法規題已對照 laws/）</span></div>
- <div class="chips">${chip('all','全部 '+all.length)}${chip('seen','歷屆考過 '+all.filter(q=>q.n>0).length)}${chip('todo','還沒做 '+(all.length-done.length))}${chip('wrong','答錯的 '+wrong.length)}</div>`+
- (list.length?list.map(q=>{const pick=st.quiz[key(q)];const ans=!!pick;const dr=st.draft[key(q)]||[];
-  return `<div class="qz"><div class="qh"><span>${q.id}</span><span>${q.m?'複選':'單選'}</span><span class="${q.n?'hot':''}">${q.n?'歷屆考過 '+q.n+' 次':'歷屆未考'}</span></div>
-  <p class="qt">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>{const isA=q.a.includes(j),isP=ans&&pick.includes(j);
-   return `<button class="opt${ans&&isA?' right':''}${isP&&!isA?' wrong':''}${!ans&&dr.includes(j)?' sel':''}" data-q="${q.id}" data-o="${j}"${ans?' disabled':''}>${'①②③④'[j]} ${esc(o)}</button>`}).join('')}</div>
-  ${q.m&&!ans?`<div class="row" style="justify-content:flex-start"><button class="btn pri" data-sub="${q.id}"${dr.length?'':' disabled'}>送出答案</button><span class="note" style="align-self:center">複選題：選好全部答案再送出</span></div>`:''}
-  ${ans?`<div class="exp">${same(pick,q.a)?'<b class="ok">答對</b>':'<b class="no">答錯</b>，正解 '+q.a.map(j=>'①②③④'[j]).join('')}｜${q.e}</div>`:''}</div>`}).join('')
- :`<div class="empty"><p>這個篩選目前沒有題目。</p></div>`)+
- `<div class="row"><button class="btn" id="qreset">本週重新作答</button></div>`;
+ const graded=!!st.graded[st.wk];let qi=Math.min(st.qi[st.wk]||0,all.length-1);
+ const done=all.filter(q=>st.quiz[key(q)]),right=done.filter(q=>same(st.quiz[key(q)],q.a));
+ const q=all[qi],k=key(q),pick=st.quiz[k],dr=st.draft[k]||pick||[],L='①②③④';
+ const nums=all.map((x,n)=>{const p=st.quiz[key(x)];const c=!p?'':graded?(same(p,x.a)?' right':' wrong'):' done';
+  return `<button class="qn${c}" data-qn="${n}" aria-current="${n===qi}" aria-label="第 ${n+1} 題${!p?'，未作答':graded?(same(p,x.a)?'，答對':'，答錯'):'，已作答'}">${n+1}</button>`}).join('');
+ const opts=q.o.map((o,j)=>{const isA=q.a.includes(j);let c='';
+  if(graded){if(isA)c=' right';else if(pick&&pick.includes(j))c=' wrong';if(pick&&pick.includes(j))c+=' mine'}else if(dr.includes(j))c=' sel';
+  return `<button class="opt${c}" data-q="${q.id}" data-o="${j}"${graded?' disabled':''} aria-pressed="${!graded&&dr.includes(j)}">${L[j]} ${esc(o)}</button>`}).join('');
+ const changed=st.draft[k]&&!same(st.draft[k],pick);
+ const state=graded?'':pick?(changed?'答案已修改，按「送出」才會更新。':'已送出：'+pick.map(j=>L[j]).join('')+'。按「對答案」前都可以改。'):(q.m?'複選題：選好全部答案再送出。':'');
+ return `<h2>官方題自測</h2><div class="score"><span class="big">${graded?right.length+' / '+all.length:done.length+' / '+all.length}</span><span class="note">${graded?'答對／本週題數（未作答 '+(all.length-done.length)+' 題）':'已作答／本週題數'}｜全部是官方學科題庫 195002A18 原題，答案依官方公布；解析取自本週筆記（法規題已對照 laws/）</span></div>
+ <div class="qnav"><div class="qnums">${nums}</div><div class="qact"><button class="btn pri" id="qgrade"${graded?' disabled':''}>${graded?'已對答案':'對答案'}</button><button class="btn" id="qreset">本週重新答題</button></div></div>
+ <div class="qlegend"><span><i></i>未作答</span>${graded?'<span><i class="r"></i>答對</span><span><i class="w"></i>答錯</span>':'<span><i class="d"></i>已作答</span>'}</div>
+ <div class="qz"><div class="qh"><span class="qno">第 ${qi+1} 題／共 ${all.length} 題</span><span>${q.id}</span><span>${q.m?'複選':'單選'}</span><span class="${q.n?'hot':''}">${q.n?'歷屆考過 '+q.n+' 次':'歷屆未考'}</span></div>
+ <p class="qt">${esc(q.q)}</p><div class="opts">${opts}</div>
+ ${graded?`<div class="exp">${!pick?'<b class="no">未作答</b>，正解 '+q.a.map(j=>L[j]).join(''):same(pick,q.a)?'<b class="ok">答對</b>':'<b class="no">答錯</b>，正解 '+q.a.map(j=>L[j]).join('')}｜${q.e}</div>`:state?`<p class="qstate">${state}</p>`:''}
+ <div class="row"><button class="btn" data-qmove="-1"${qi?'':' disabled'}>上一題</button><div class="r2">${graded?`<button class="btn pri" data-qmove="1"${qi<all.length-1?'':' disabled'}>下一題</button>`:`<button class="btn" data-skip="${q.id}">不確定，下一題</button><button class="btn pri" data-sub="${q.id}"${dr.length&&(!pick||changed)?'':' disabled'}>送出</button>`}</div></div></div>`;
 }
+function qStep(d){const n=qs().length;st.qi[st.wk]=Math.max(0,Math.min(n-1,(st.qi[st.wk]||0)+d))}
 function render(){
  document.body.classList.toggle('home',st.view==='home');document.body.classList.toggle('notes',st.view!=='home');
  if(st.view==='home')return;
@@ -767,12 +792,18 @@ document.addEventListener('click',e=>{
   if(a==='unknown'){const i=d.cards.findIndex((_,k)=>st.cards[ck((st.ci+1+k)%n)]!==1);if(i>=0)st.ci=(st.ci+1+i)%n}
   if(a==='reset')d.cards.forEach((_,i)=>delete st.cards[ck(i)]);}
  else if(t.dataset.f){st.qf=t.dataset.f}
- else if(t.dataset.q){const q=qs().find(x=>x.id===t.dataset.q),k=st.wk+'-'+q.id,o=+t.dataset.o;
-  if(!q.m){st.quiz[k]=[o]}else{const d=st.draft[k]||[];st.draft[k]=d.includes(o)?d.filter(x=>x!==o):[...d,o]}}
- else if(t.dataset.sub){const k=st.wk+'-'+t.dataset.sub;st.quiz[k]=st.draft[k]||[];delete st.draft[k]}
- else if(t.id==='qreset'){qs().forEach(q=>{delete st.quiz[st.wk+'-'+q.id];delete st.draft[st.wk+'-'+q.id]})}
+ else if(t.dataset.q){if(st.graded[st.wk])return;const q=qs().find(x=>x.id===t.dataset.q),k=st.wk+'-'+q.id,o=+t.dataset.o;
+  const d=st.draft[k]||st.quiz[k]||[];st.draft[k]=!q.m?[o]:d.includes(o)?d.filter(x=>x!==o):[...d,o];if(!st.draft[k].length)delete st.draft[k]}
+ else if(t.dataset.sub){const k=st.wk+'-'+t.dataset.sub;if(st.draft[k]&&st.draft[k].length)st.quiz[k]=st.draft[k];delete st.draft[k];qStep(1)}
+ else if(t.dataset.skip){delete st.draft[st.wk+'-'+t.dataset.skip];qStep(1)}
+ else if(t.dataset.qmove){qStep(+t.dataset.qmove)}
+ else if(t.dataset.qn){st.qi[st.wk]=+t.dataset.qn}
+ else if(t.id==='qgrade'){const left=qs().filter(q=>!st.quiz[st.wk+'-'+q.id]).length;
+  if(left&&!confirm(`還有 ${left} 題沒作答，確定要對答案嗎？`))return;qs().forEach(q=>delete st.draft[st.wk+'-'+q.id]);st.graded[st.wk]=true}
+ else if(t.id==='qreset'){if(qs().some(q=>st.quiz[st.wk+'-'+q.id])&&!confirm('確定清除本週所有作答，重新開始？'))return;
+  qs().forEach(q=>{delete st.quiz[st.wk+'-'+q.id];delete st.draft[st.wk+'-'+q.id]});st.graded[st.wk]=false;st.qi[st.wk]=0}
  else return;
- const y=window.scrollY;save();render();if(t.dataset.q||t.dataset.sub)window.scrollTo(0,y);
+ const y=window.scrollY;save();render();if(t.dataset.q||t.dataset.sub||t.dataset.skip||t.dataset.qmove||t.dataset.qn||t.id==='qgrade'||t.id==='qreset')window.scrollTo(0,y);
 });
 document.addEventListener('keydown',e=>{
  if(st.view==='home'||st.mode!=='cards'||!wk()[4]||e.target.matches('input'))return;
