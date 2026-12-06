@@ -769,7 +769,7 @@ function quiz(){
  <div class="qz"><div class="qh"><span class="qno">第 ${qi+1} 題／共 ${all.length} 題</span><span>${q.id}</span><span>${q.m?'複選':'單選'}</span><span class="${q.n?'hot':''}">${q.n?'歷屆考過 '+q.n+' 次':'歷屆未考'}</span></div>
  <p class="qt">${esc(q.q)}</p><div class="opts">${opts}</div>
  ${graded?`<div class="exp">${!pick?'<b class="no">未作答</b>，正解 '+q.a.map(j=>L[j]).join(''):same(pick,q.a)?'<b class="ok">答對</b>':'<b class="no">答錯</b>，正解 '+q.a.map(j=>L[j]).join('')}｜${q.e}</div>`:state?`<p class="qstate">${state}</p>`:''}
- <div class="row"><button class="btn" data-qmove="-1"${qi?'':' disabled'}>上一題</button><div class="r2">${graded?`<button class="btn pri" data-qmove="1"${qi<all.length-1?'':' disabled'}>下一題</button>`:`<button class="btn" data-skip="${q.id}">不確定，下一題</button><button class="btn pri" data-sub="${q.id}"${dr.length&&(!pick||changed)?'':' disabled'}>送出</button>`}</div></div></div>`;
+ <div class="row"><button class="btn" data-qmove="-1"${qi?'':' disabled'}>上一題</button><div class="r2">${graded?`<button class="btn pri" data-qmove="1"${qi<all.length-1?'':' disabled'}>下一題</button>`:`<button class="btn" data-skip="${q.id}"${qi<all.length-1?'':' disabled'}>不確定，下一題</button><button class="btn pri" data-sub="${q.id}"${dr.length&&(!pick||changed)?'':' disabled'}>送出</button>`}</div></div></div>`;
 }
 function qStep(d){const n=qs().length;st.qi[st.wk]=Math.max(0,Math.min(n-1,(st.qi[st.wk]||0)+d))}
 function render(){
