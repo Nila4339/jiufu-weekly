@@ -69,13 +69,15 @@ body.notes header.top{padding-top:36px;padding-bottom:12px}
 body.home nav.modes,body.home main{display:none}
 body.home header.top{padding-bottom:30px}
 @media(max-width:600px){.car-track{height:306px}.wcard{height:290px;padding:16px 16px}.wcard h3{font-size:16px}.wcard .sm{font-size:13.5px}}
-@media(prefers-reduced-motion:reduce){.wcard,.wcard .go,.cdots button{transition:none}}
+@media(prefers-reduced-motion:reduce){.slider,.tab{transition:none}.wcard,.wcard .go,.cdots button{transition:none}}
 nav.modes{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:10px;align-items:center}
-.tab{border:0;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:15px;padding:7px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.tab:hover{background:var(--bar)}
-.tab[aria-selected=true]{color:var(--on-g);background:var(--gf)}
-.tools{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);white-space:nowrap;padding-left:8px}
+.tabs{display:grid;grid-template-columns:1fr auto 1fr;padding-block:10px;align-items:center}
+.pill{grid-column:2;position:relative;display:flex;gap:2px;padding:4px;background:var(--beige);border-radius:999px}
+.slider{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--gf);box-shadow:0 2px 6px light-dark(rgba(31,138,91,.25),rgba(0,0,0,.35));transition:transform .4s cubic-bezier(.2,.9,.3,1.1),width .4s cubic-bezier(.2,.9,.3,1.1)}
+.slider.instant{transition:none}
+.tab{position:relative;z-index:1;border:0;background:none;color:var(--mute);font:inherit;font-weight:700;font-size:15px;padding:7px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .3s}
+.tab.on{color:var(--on-g)}
+.tools{grid-column:3;justify-self:end;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);white-space:nowrap;padding-left:8px}
 main{padding-block:32px 64px}
 h2{font-size:clamp(19px,3vw,23px);line-height:1.35;margin:0 0 14px;font-weight:900;background:var(--bar);border-left:6px solid var(--g);padding:8px 14px;border-radius:0 10px 10px 0}
 h2.title{background:none;border:0;padding:0;font-size:clamp(24px,4vw,32px);color:var(--gd);margin-bottom:10px}
@@ -156,7 +158,8 @@ td.r,th.r{text-align:right;white-space:nowrap}
 .stat-box tbody tr td{background:var(--bg)}
 td.src{white-space:nowrap}
 @media(max-width:600px){
- .tabs{gap:2px;padding-block:8px}
+ .tabs{padding-block:8px;grid-template-columns:auto auto;justify-content:center;gap:8px}
+ .pill{grid-column:1}.tools{grid-column:2}
  .tab{flex:0 0 auto;font-size:14px;padding:6px 10px}
  .tools{font-size:13px;gap:4px;padding-left:4px}
  .sw input{width:16px;height:16px}
@@ -233,11 +236,13 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 </div></header>
 <div class="wave" aria-hidden="true"><div class="ly l1"><svg viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q250 0 500 40 T1000 40 T1500 40 T2000 40 V100 H0 Z"/></svg></div><div class="ly l2"><svg viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q250 0 500 40 T1000 40 T1500 40 T2000 40 V100 H0 Z"/></svg></div><div class="ly l3"><svg viewBox="0 0 2000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 Q250 0 500 40 T1000 40 T1500 40 T2000 40 V100 H0 Z"/></svg></div></div>
 
-<nav class="modes band"><div class="wrap tabs" role="tablist" id="tabs">
+<nav class="modes band"><div class="wrap tabs" id="tabs"><div class="pill" role="tablist" id="pill">
+  <span class="slider instant" aria-hidden="true"></span>
   <button class="tab" role="tab" data-m="guide">導讀</button>
   <button class="tab" role="tab" data-m="numbers">數字表</button>
   <button class="tab" role="tab" data-m="cards">閃卡</button>
   <button class="tab" role="tab" data-m="quiz">官方題自測</button>
+  </div>
   <label class="tools sw"><input type="checkbox" id="cover">遮住數字</label>
 </div></nav>
 
@@ -680,7 +685,17 @@ let sx=null,swiped=false;
 track.addEventListener('pointerdown',e=>{sx=e.clientX;swiped=false});
 track.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swiped=true;go(ci+(dx<0?1:-1));startAuto()}});
 layout();
-function tabs(){document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.m===st.mode))}
+const pill=$('#pill'),slider=pill.querySelector('.slider'),tabBtns=[...pill.querySelectorAll('.tab')];
+function slideTo(el){if(!el||!el.offsetWidth)return;slider.style.transform=`translateX(${el.offsetLeft}px)`;slider.style.width=el.offsetWidth+'px';tabBtns.forEach(b=>b.classList.toggle('on',b===el))}
+const curTab=()=>tabBtns.find(b=>b.dataset.m===st.mode);
+tabBtns.forEach(b=>{b.addEventListener('pointerenter',()=>slideTo(b));b.addEventListener('focus',()=>slideTo(b))});
+pill.addEventListener('pointerleave',()=>slideTo(curTab()));
+pill.addEventListener('focusout',e=>{if(!pill.contains(e.relatedTarget))slideTo(curTab())});
+const snapSlider=()=>{slider.classList.add('instant');slideTo(curTab());requestAnimationFrame(()=>requestAnimationFrame(()=>slider.classList.remove('instant')))};
+window.addEventListener('resize',snapSlider);if(document.fonts)document.fonts.ready.then(snapSlider);
+function tabs(){tabBtns.forEach(t=>t.setAttribute('aria-selected',t.dataset.m===st.mode));
+ const first=slider.classList.contains('instant');slideTo(curTab());
+ if(first&&curTab().offsetWidth)requestAnimationFrame(()=>requestAnimationFrame(()=>slider.classList.remove('instant')))}
 const wk=()=>PLAN.find(p=>p[0]===st.wk);
 const ck=(i)=>st.wk+'-'+i;
 const qs=()=>BANKQ[st.wk]||[];
