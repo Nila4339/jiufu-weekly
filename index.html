@@ -187,7 +187,7 @@ td.src{white-space:nowrap}
 @keyframes wave-flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.fc{transition:none}.wave .ly{animation:none}}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
-.theme{position:absolute;right:0;top:36px;width:78px;height:40px;padding:0;border:2.5px solid #e9c46a;border-radius:999px;overflow:hidden;cursor:pointer;background:linear-gradient(180deg,#a9d8f0,#e4f4fb);box-shadow:inset 0 2px 5px rgba(0,0,0,.12);transition:background .5s,border-color .5s}
+.theme{position:absolute;right:clamp(16px,5vw,56px);top:36px;width:78px;height:40px;padding:0;border:2.5px solid #e9c46a;border-radius:999px;overflow:hidden;cursor:pointer;background:linear-gradient(180deg,#a9d8f0,#e4f4fb);box-shadow:inset 0 2px 5px rgba(0,0,0,.12);transition:background .5s,border-color .5s}
 .theme.dark{background:linear-gradient(180deg,#151b3b,#28315f);border-color:#d9b75a}
 .theme:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .theme .knob{position:absolute;left:4px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f6c33f 70%,#eaa92a);box-shadow:0 2px 4px rgba(120,80,0,.3),0 0 0 3px rgba(255,220,110,.25);transition:transform .5s cubic-bezier(.65,0,.35,1),background .5s,box-shadow .5s;z-index:2}
