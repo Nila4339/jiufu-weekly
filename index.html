@@ -29,9 +29,6 @@ h1 .b{display:inline-block;margin-top:10px;color:var(--gd);font-size:clamp(40px,
 h1 .b::after{content:"";position:absolute;right:0;bottom:6%;width:4px;height:24px;background:var(--g)}
 .sub{margin:16px 0 2px;font-size:17px;font-weight:700;color:var(--g)}
 .desc{margin:0 0 22px;font-size:14px;color:var(--mute)}
-.cheer{position:absolute;right:0;top:92px;font-size:14px;font-weight:700;color:var(--gd);padding:0 18px}
-.cheer::before,.cheer::after{content:"";position:absolute;top:50%;width:12px;height:2px;background:var(--gd);border-radius:2px}
-.cheer::before{left:0;transform:rotate(55deg)}.cheer::after{right:0;transform:rotate(-55deg)}
 .weeks{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
 .wk{flex:0 0 auto;scroll-snap-align:start;display:flex;gap:10px;align-items:center;border:0;background:var(--beige);color:var(--ink);border-radius:12px;padding:8px 14px 8px 8px;font:inherit;font-size:13px;line-height:1.35;cursor:pointer;text-align:left;color-scheme:inherit}
 .wk .no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gl);color:var(--gd);font-weight:900;font-size:13px}
@@ -137,9 +134,9 @@ td.src{white-space:nowrap}
  .chip{padding:5px 12px;font-size:13px}
 }
 @media(max-width:360px){.tab{padding:6px 7px;font-size:13px}.tools{font-size:12px}}
-@media(max-width:600px){body{padding:0}.sheet{border-radius:0;box-shadow:none}header.top{padding-top:calc(env(safe-area-inset-top,0px) + 28px)}.cheer{display:none}table{font-size:13px}th,td{padding:7px 6px}.fc{height:340px}.tools span{display:none}.art{padding:16px 14px}.blk,.keybox{padding:10px 12px}}
+@media(max-width:600px){body{padding:0}.sheet{border-radius:0;box-shadow:none}header.top{padding-top:calc(env(safe-area-inset-top,0px) + 28px)}table{font-size:13px}th,td{padding:7px 6px}.fc{height:340px}.tools span{display:none}.art{padding:16px 14px}.blk,.keybox{padding:10px 12px}}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.chat{display:flex;flex-direction:column;gap:10px;max-width:560px;min-height:128px;font-size:clamp(17px,2.4vw,21px);font-weight:700;line-height:1.5}
+.chat{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:0 auto;min-height:128px;font-size:clamp(17px,2.4vw,21px);font-weight:700;line-height:1.5}
 .chat .bub{max-width:88%;padding:10px 18px;border-radius:20px;will-change:transform,opacity}
 .chat .them{align-self:flex-start;background:var(--beige);color:var(--ink);border-bottom-left-radius:5px;transform-origin:0% 100%}
 .chat .me{align-self:flex-end;background:var(--gf);color:var(--on-g);border-bottom-right-radius:5px;transform-origin:100% 100%}
@@ -166,7 +163,6 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 <div class="sheet">
 <header class="band top"><div class="wrap">
   <button class="theme" id="theme" type="button"></button>
-  <span class="cheer" aria-hidden="true">今天也讀一點</span>
   <h1 class="sr-only">就服乙級每週導讀</h1>
   <div class="chat" id="chat" aria-hidden="true">
     <div class="bub them"><span class="dots"><i></i><i></i><i></i></span><span class="msg">聽說考到就服乙級，公司會發獎勵金😻</span></div>
@@ -684,12 +680,16 @@ render();
 (()=>{const c=document.getElementById('chat');
  if(!window.gsap||!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const them=c.querySelector('.them'),me=c.querySelector('.me'),dots=c.querySelector('.dots'),msg=c.querySelector('.msg');
- const tl=gsap.timeline({repeat:-1,repeatDelay:.4});
- tl.set(c,{opacity:1,y:0}).set([them,me],{scale:0,opacity:1}).set(dots,{display:'flex'}).set(msg,{display:'none'})
+ const PLAYS=5;
+ const round=fade=>{const t=gsap.timeline();
+  t.set(c,{opacity:1,y:0}).set([them,me],{scale:0,opacity:1}).set(dots,{display:'flex'}).set(msg,{display:'none'})
    .to(them,{scale:1,duration:.45,ease:'back.out(1.8)'})
    .set(dots,{display:'none'},'+=1.4').set(msg,{display:'inline'},'<')
    .fromTo(them,{scale:.86},{scale:1,duration:.45,ease:'back.out(2.6)',immediateRender:false},'<')
-   .to(me,{scale:1,duration:.5,ease:'back.out(1.7)'},'+=.6')
-   .to(c,{y:-24,opacity:0,duration:.6,ease:'power2.in'},'+=2.8');
+   .to(me,{scale:1,duration:.5,ease:'back.out(1.7)'},'+=.6');
+  if(fade)t.to(c,{y:-24,opacity:0,duration:.6,ease:'power2.in'},'+=2.8');
+  return t};
+ const tl=gsap.timeline();
+ for(let i=0;i<PLAYS;i++)tl.add(round(i<PLAYS-1),i?'+=.4':0);
 })();
 </script>
