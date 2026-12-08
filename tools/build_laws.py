@@ -29,7 +29,7 @@ def parse(path):
     m_pc = re.search(r'pcode=([A-Z]\d{7})', text[1] if len(text) > 1 else '')
     if not (m_date and m_pc):
         return None
-    name = text[0].split('｜')[0].strip()
+    name = re.sub(r'（[\d.]+制定）$', '', text[0].split('｜')[0].strip())   # 最低工資法（112.12.27制定）
     arts, cur = {}, None
     for line in text[2:]:
         s = line.strip()
