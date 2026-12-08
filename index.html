@@ -851,7 +851,7 @@ function showLaw(p,a,pi){
  lawDlg.querySelector('.ld-no').textContent=`第 ${a} 條`;
  lawDlg.querySelector('.ld-body').innerHTML=art?art.map((x,j)=>`<p class="ld-p${pi&&+pi===j+1?' hit':''}">${art.length>1?`<b class="pn">第 ${j+1} 項</b>`:''}${esc(x).replace(/\n/g,'<br>')}</p>`).join(''):
   `<p class="ld-p">這一條的原文沒有收進網站資料，請到全國法規資料庫查看。</p>`;
- lawDlg.querySelector('.ld-src').innerHTML=`${d?'最新修正 '+d+'｜':''}<a href="${url}" target="_blank" rel="noopener">全國法規資料庫</a>`;
+ lawDlg.querySelector('.ld-src').innerHTML=`${L&&L.s==='web'?'本機沒有這部法規，條文取自網路鏡像，請以官網為準｜':''}${d?'最新修正 '+d+'｜':''}<a href="${url}" target="_blank" rel="noopener">全國法規資料庫</a>`;
  const pv=lawDlg.querySelector('[data-ld="-1"]'),nx=lawDlg.querySelector('[data-ld="1"]');
  pv.disabled=i<=0;nx.disabled=i<0||i>=keys.length-1;lawDlg.dataset.law=p;lawDlg.dataset.a=a;
  if(!lawDlg.open)lawDlg.showModal();lawDlg.querySelector('.ld-body').scrollTop=0;
